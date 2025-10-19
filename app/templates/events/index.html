@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}Eventos - Registro Scout{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between">
+  <h3>Eventos</h3>
+  <div>
+    <form class="d-flex" method="get">
+      <select class="form-select" name="person_id">
+        <option value="">-- Filtrar por persona --</option>
+        {% for p in people %}
+          <option value="{{ p.id }}" {% if p.id == person_id %}selected{% endif %}>{{ p.full_name }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-outline-secondary ms-2">Filtrar</button>
+    </form>
+  </div>
+</div>
+
+<div class="card mt-3">
+  <div class="card-body p-0">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Persona</th>
+          <th>Título</th>
+          <th>Tipo</th>
+          <th>Multimedia</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for e in events %}
+        <tr>
+          <td>{{ e.date }}</td>
+          <td>{{ e.person.full_name }}</td>
+          <td>{{ e.title }}</td>
+          <td><span class="badge text-bg-info">{{ e.category }}</span></td>
+          <td>{{ e.media_files|length }}</td>
+          <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('events.upload_media', event_id=e.id) }}">Subir archivos</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center text-muted">Sin eventos</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

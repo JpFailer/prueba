@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Subir multimedia{% endblock %}
+{% block content %}
+<h3>Subir archivos para: {{ event.title }} ({{ event.date }})</h3>
+<form method="post" enctype="multipart/form-data">
+  {{ form.hidden_tag() }}
+  <div class="mb-3">
+    {{ form.files.label(class="form-label") }}
+    {{ form.files(class="form-control", multiple=true) }}
+    <div class="form-text">Formatos: jpg, png, gif, mp4, mov, avi, webm</div>
+  </div>
+  {{ form.submit(class="btn btn-primary") }}
+  <a class="btn btn-secondary" href="{{ url_for('person.resume', person_id=event.person_id) }}">Volver</a>
+</form>
+{% endblock %}

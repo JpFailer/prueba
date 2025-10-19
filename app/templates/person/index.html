@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}Personas - Registro Scout{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between">
+  <h3>Personas</h3>
+  <a class="btn btn-primary" href="{{ url_for('person.create') }}">Agregar Persona</a>
+  
+</div>
+
+<form class="row g-2 mt-2" method="get">
+  <div class="col-md-6">
+    <input type="text" class="form-control" name="q" placeholder="Buscar por nombre o cédula" value="{{ q }}" />
+  </div>
+  <div class="col-md-2">
+    <button class="btn btn-outline-secondary w-100" type="submit">Buscar</button>
+  </div>
+</form>
+
+<div class="card mt-3">
+  <div class="card-body p-0">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Cédula</th>
+          <th>Teléfono</th>
+          <th>Ingreso</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for p in people %}
+        <tr>
+          <td>{{ p.full_name }}</td>
+          <td>{{ p.national_id }}</td>
+          <td>{{ p.phone or '-' }}</td>
+          <td>{{ p.join_date or '-' }}</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('person.resume', person_id=p.id) }}">Hoja de vida</a>
+            <a class="btn btn-sm btn-outline-primary" href="{{ url_for('person.edit', person_id=p.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('person.delete', person_id=p.id) }}" class="d-inline" onsubmit="return confirm('¿Eliminar persona?')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button class="btn btn-sm btn-outline-danger">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="5" class="text-center text-muted">Sin registros</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

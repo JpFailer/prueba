@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Crear evento{% endblock %}
+{% block content %}
+<h3>Crear evento para {{ person.full_name }}</h3>
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="row g-3">
+    <div class="col-md-4">{{ form.category.label(class="form-label") }} {{ form.category(class="form-select") }}</div>
+    <div class="col-md-4">{{ form.date.label(class="form-label") }} {{ form.date(class="form-control") }}</div>
+    <div class="col-md-12">{{ form.title.label(class="form-label") }} {{ form.title(class="form-control") }}</div>
+    <div class="col-md-12">{{ form.description.label(class="form-label") }} {{ form.description(class="form-control", rows=3) }}</div>
+  </div>
+  <div class="mt-3">
+    {{ form.submit(class="btn btn-primary") }}
+    <a class="btn btn-secondary" href="{{ url_for('person.resume', person_id=person.id) }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

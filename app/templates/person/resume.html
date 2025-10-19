@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Hoja de vida - {{ person.full_name }}{% endblock %}
+{% block content %}
+<div class="d-flex align-items-center justify-content-between">
+  <h3>Hoja de vida - {{ person.full_name }}</h3>
+  <a class="btn btn-secondary" href="{{ url_for('person.index') }}">Volver</a>
+</div>
+
+<div class="row mt-3 g-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">Datos Personales</div>
+      <div class="card-body">
+        <div><strong>Cédula:</strong> {{ person.national_id }}</div>
+        <div><strong>Teléfono:</strong> {{ person.phone or '-' }}</div>
+        <div><strong>Estatura:</strong> {{ person.height_cm or '-' }} cm</div>
+        <div><strong>Peso:</strong> {{ person.weight_kg or '-' }} kg</div>
+        <div><strong>Tipo de sangre:</strong> {{ person.blood_type or '-' }}</div>
+        <div><strong>Alergias:</strong> {{ person.allergies or '-' }}</div>
+        <div><strong>Condición médica:</strong> {{ person.medical_condition or '-' }}</div>
+        <div><strong>Representante:</strong> {{ person.guardian_full_name or '-' }}</div>
+        <div><strong>Tel. Representante:</strong> {{ person.guardian_phone or '-' }}</div>
+        <div><strong>Ingreso a scouts:</strong> {{ person.join_date or '-' }}</div>
+        <div class="mt-2"><strong>Adelanto:</strong><br/>{{ person.progress or '-' }}</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Eventos</span>
+        <a class="btn btn-sm btn-primary" href="{{ url_for('events.create_event', person_id=person.id) }}">Crear evento</a>
+      </div>
+      <div class="card-body">
+        {% for e in person.events %}
+          <div class="mb-3">
+            <div class="d-flex justify-content-between">
+              <div>
+                <strong>{{ e.title }}</strong> <span class="badge text-bg-info">{{ e.category }}</span>
+              </div>
+              <div>{{ e.date }}</div>
+            </div>
+            <div class="small text-muted">{{ e.description or '' }}</div>
+            {% if e.media_files %}
+              <div class="mt-2">
+                {% for m in e.media_files %}
+                  {% if m.media_type == 'image' %}
+                    <img src="/media/{{ m.file_path }}" alt="{{ m.original_filename }}" class="img-thumbnail me-2 mb-2" style="max-height:120px" />
+                  {% else %}
+                    <video src="/media/{{ m.file_path }}" controls class="me-2 mb-2" style="max-height:160px"></video>
+                  {% endif %}
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="text-muted">Sin eventos registrados.</div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

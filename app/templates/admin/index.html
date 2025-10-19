@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Admin - Registro Scout{% endblock %}
+{% block content %}
+<h3>Panel de Administración</h3>
+
+<div class="mb-2">
+  <a class="btn btn-sm btn-primary" href="/admin/usuarios/crear">Crear usuario</a>
+</div>
+
+<div class="card mt-3">
+  <div class="card-header">Usuarios</div>
+  <div class="card-body p-0">
+    <table class="table mb-0">
+      <thead>
+        <tr>
+          <th>Usuario</th>
+          <th>Email</th>
+          <th>Admin</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.username }}</td>
+          <td>{{ u.email or '-' }}</td>
+          <td>
+            {% if u.is_admin %}
+              <span class="badge text-bg-success">Sí</span>
+            {% else %}
+              <span class="badge text-bg-secondary">No</span>
+            {% endif %}
+          </td>
+          <td>
+            <form method="post" action="/admin/toggle-admin/{{ u.id }}" onsubmit="return confirm('¿Cambiar rol admin?')">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button class="btn btn-sm btn-outline-primary">Alternar admin</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
